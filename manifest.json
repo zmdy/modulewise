@@ -1,0 +1,25 @@
+{
+  "name": "ModuleWise",
+  "short_name": "ModuleWise",
+  "description": "Your mini apps, in your way.",
+  "version": "0.1",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "modulewise_popup.html",
+    "default_title": "ModuleWise"
+  },
+  "icons": {
+    "16": "./assets/media/icon.png",
+    "32": "./assets/media/icon.png",
+    "48": "./assets/media/icon.png"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "tabs",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "./core/engine/ModuleWiseBackground.js"
+  }
+}

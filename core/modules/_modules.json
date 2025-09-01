@@ -1,0 +1,20 @@
+[
+    {
+        "id": "trip_planner",
+        "name": "Planejar Viagem",
+        "color": "#0086bc",
+        "color_hover": "#002956",
+        "icon": "fa-map-location-dot",
+        "file": "trip_planner.json",
+        "url": "*://*.google.com/maps/*",
+        "browser_file": "trip_planner.js"
+    },
+    {
+        "id": "budget_planner",
+        "name": "Planejar Orçamento",
+        "color": "#34a853",
+        "color_hover": "#003300",
+        "icon": "fa-dollar-sign",
+        "file": "budget_planner.json"
+    }
+]

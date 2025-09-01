@@ -1,0 +1,40 @@
+/* style.css */
+
+body{
+    width: 20em;
+    min-height: 20em;
+    margin: 0;
+    padding: 0;
+}
+
+.center, .container.visible{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.container{
+    display: none;
+    min-height: 20em;
+}
+
+#ModuleWiseHomeButton{
+    background: #05e;
+}
+
+/** Form **/
+.btn_control, .input_control{
+    border-radius: 6px;
+    margin: 2% auto 2% 2%;
+    padding: 2%;
+    cursor: pointer;
+}
+
+/* Regra para a cor do placeholder quando a classe de erro é adicionada */
+.container .input-error {
+    border-color: #f44336!important;
+}
+.input-error::placeholder {
+    color: #f44336!important;
+}
