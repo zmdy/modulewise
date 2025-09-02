@@ -1,0 +1,122 @@
+{
+    "screens": [
+        {
+            "title": "<i class=\"fa-solid fa-map-location-dot\"></i> Vamos planejar sua próxima viagem?",
+            "text": "",
+            "image": {
+                "src": "assets/media/logo-full.png",
+                "class": "w-[35%]",
+                "imageFirst": true
+            },
+            "buttons": [
+                {
+                    "text": "Bora lá!",
+                    "action": "handleNext"
+                },
+                {
+                    "text": "Ver Histórico",
+                    "action": "handleViewHistory"
+                }
+            ]
+        },
+        {
+            "title": "Vamos começar então!",
+            "text": "Em qual cidade você está?",
+            "class": "container",
+            "input": {
+                "type": "text",
+                "name": "cidade_inicial",
+                "class": "",
+                "placeholder": "Texto do placeholder",
+                "icon": "<i class=\"fa-solid fa-location-dot\"></i>"
+            },
+            "button": {
+                "text": "Continuar",
+                "action": "handleNext",
+                "validation": "isNotEmpty",
+                "validationMessage": "Por favor, preencha o campo de cidade para continuar."
+            }
+        },
+        {
+            "title": "Próximo passo!",
+            "text": "Qual o seu destino?",
+            "class": "container",
+            "input": {
+                "type": "text",
+                "name": "cidade_destino",
+                "class": "",
+                "placeholder": "Texto do placeholder",
+                "icon": "<i class=\"fa-solid fa-suitcase\"></i>"
+            },
+            "buttons": [
+                {
+                    "text": "handleNext",
+                    "action": "handleNext",
+                    "validation": "isNotEmpty",
+                    "validationMessage": "Digite um destino para finalizar."
+                },
+                {
+                    "text": "+1 destino",
+                    "action": "handleAddDestination",
+                    "validation": "isNotEmpty",
+                    "validationMessage": "Digite um destino para adicionar."
+                }
+            ]
+        },
+        {
+            "title": "Próximo passo!",
+            "text": "Qual dia você vai iniciar a viagem?",
+            "class": "container",
+            "input": {
+                "type": "date",
+                "name": "data_ida",
+                "class": "",
+                "placeholder": "Texto do placeholder",
+                "icon": "<i class=\"fa-solid fa-calendar-days\"></i>"
+            },
+            "buttons": [
+                {
+                    "text": "Continuar",
+                    "action": "handleNext",
+                    "validation": "isNotEmpty",
+                    "validationMessage": "Digite um destino para finalizar."
+                }
+            ]
+        },
+        {
+            "title": "Próximo passo!",
+            "text": "Qual o dia de retorno?",
+            "class": "container",
+            "input": {
+                "type": "date",
+                "name": "data_volta",
+                "class": "",
+                "placeholder": "Texto do placeholder",
+                "icon": "<i class=\"fa-solid fa-calendar-day\"></i>"
+            },
+            "buttons": [
+                {
+                    "text": "Continuar",
+                    "action": "handleReport",
+                    "validation": "isNotEmpty",
+                    "validationMessage": "Digite um destino para finalizar."
+                }
+            ]
+        },
+        {
+            "title": "Aqui está sua viagem!",
+            "text": " ",
+            "class": "container",
+            "buttons": [
+                {
+                    "text": "Salvar Dados",
+                    "action": "handleSaveFormReport"
+                },
+                {
+                    "text": "Ver Histórico",
+                    "action": "handleViewHistory"
+                }
+            ]
+        }
+    ]
+}
