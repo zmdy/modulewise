@@ -97,7 +97,7 @@ export default class ModuleWiseRender {
         this.engine.setScreen(0);
 
         // Render the current screen
-        this.renderScreen()
+        this.renderScreen();
     }
 
     // Renders single screen
@@ -179,7 +179,13 @@ export default class ModuleWiseRender {
                 button.innerHTML = buttons[b].text;
 
                 // Handles the click
-                button.addEventListener('click', ()=>{this.engine.handleButtonAction(buttons[b].action)})
+                button.addEventListener('click', ()=>{
+                    this.engine.actionsHandler.handleButtonAction(
+                        buttons[b],
+                        screen,
+                        module
+                    );
+                });
 
                 buttonsContainer.appendChild(button);
             }

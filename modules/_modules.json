@@ -7,7 +7,8 @@
         "icon": "fa-map-location-dot",
         "file": "trip_planner.json",
         "url": "*://*.google.com/maps/*",
-        "browser_file": "trip_planner.js"
+        "browser_file": "trip_planner_browser.js",
+        "action_file": "trip_planner_actions.js"
     },
     {
         "id": "budget_planner",

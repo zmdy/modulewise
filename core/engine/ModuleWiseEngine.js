@@ -1,6 +1,7 @@
 /* ModuleWiseEngine.js */
 
 // Import the render, actions and background modules
+import ModuleWiseActions from './ModuleWiseActionsHandler.js';
 import ModuleWiseRender from './ModuleWiseRender.js';
 
 class ModuleWise_Engine {
@@ -26,6 +27,9 @@ class ModuleWise_Engine {
 
         // Initilizes the Renderer
         this.renderer = new ModuleWiseRender(this);
+
+        // Initializes the Action Handler
+        this.actionsHandler = new ModuleWiseActions(this);
 
         // Renders the home
         this.renderer.renderHome();
@@ -54,10 +58,48 @@ class ModuleWise_Engine {
         try {
             const response = await fetch(`./modules/${moduleId}/${file}`);
             let moduleData = await response.json();
+            
+            // Loads the action file and adds its content to the modules
+            await this.loadModuleActionFile(module)
+
             return moduleData.screens;
         } catch (error) {
             console.error("Erro ao carregar o módulo:", error);
             return error;
+        }
+    }
+
+    // Load individual module actions file
+    async loadModuleActionFile(module) {
+        let moduleId = module.id;
+        let file = module.action_file;
+        file = `../../modules/${moduleId}/${file}`;
+
+
+        // Defines the standard class name + '_actions'
+        const className = `${moduleId}_actions`;
+
+        try {
+            // 1. Usa import() para carregar o módulo .js dinamicamente.
+            const moduleFile = await import(file);
+
+            // 2. Acessa a classe a partir do módulo importado.
+            // moduleFile é um objeto que contém as exportações do arquivo.
+            const ModuleClass = moduleFile[className];
+
+            if (ModuleClass) {
+                // 3. Instancia a classe e retorna o novo objeto.
+                this.modules[this.screens.module].actions = new ModuleClass();
+
+                return this.getModule();
+            } else {
+                console.error(`Classe '${className}' não encontrada no arquivo '${file}'.`);
+                return null;
+            }
+
+        } catch (error) {
+            console.error("Erro ao carregar ou instanciar o arquivo de ações do módulo:", error);
+            return null;
         }
     }
 
@@ -79,9 +121,9 @@ class ModuleWise_Engine {
         // Defines the index as a number
         if (index == 'current' || index == 'next' || index == 'previous') {
             index = this.screens[index];
-        } 
+        }
 
-        return this.screens.screensData[ index ];
+        return this.screens.screensData[index];
     }
 
     // Update the current module
@@ -92,13 +134,6 @@ class ModuleWise_Engine {
     // Get the current module
     getModule() {
         return this.modules[this.screens.module];
-    }
-
-    // Handle buttons click
-    handleButtonAction(action){
-        console.log(action);
-
-        // TODO
     }
 
     // Log method
