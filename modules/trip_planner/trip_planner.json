@@ -30,12 +30,18 @@
                 "placeholder": "Texto do placeholder",
                 "icon": "<i class=\"fa-solid fa-location-dot\"></i>"
             },
-            "button": {
-                "text": "Continuar",
-                "action": "handleNext",
-                "validation": "isNotEmpty",
-                "validationMessage": "Por favor, preencha o campo de cidade para continuar."
-            }
+            "buttons": [
+                {
+                    "text": "Continuar",
+                    "action": "handleNext",
+                    "validation": "isNotEmpty",
+                    "validationMessage": "Por favor, preencha o campo de cidade para continuar."
+                },
+                {
+                    "text": "<i class=\"fa-solid fa-backward-step\"></i> Voltar",
+                    "action": "handlePrevious"
+                }
+            ]
         },
         {
             "title": "Próximo passo!",

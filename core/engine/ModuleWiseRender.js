@@ -93,6 +93,11 @@ export default class ModuleWiseRender {
         // update the engine module screens
         this.engine.screens.screensData = await this.engine.loadModule(module);
 
+        if( this.engine.screens.screensData == -1){
+            console.error("Erro ao carregar o módulo: " + module.id);
+            return -1;
+        }
+
         // Defines the current screen as the first one
         this.engine.setScreen(0);
 
@@ -102,16 +107,21 @@ export default class ModuleWiseRender {
 
     // Renders single screen
     renderScreen(index='current'){
+        // Sets the right screen
+        this.engine.setScreen(index);
+
         // Get the JSON data of the current screen
-        var screen = this.engine.getScreen(index);
+        var screen = this.engine.getScreen('current');
         var module = this.engine.getModule();
+
+        // Renders the home
+        this.engine.log(`Renderizando a screen ${index}`);
 
         // Colors and transitions
         module.color       = module.color  || '#333';
         module.text_color  = module.text_color || '#333';
         module.color_hover = module.color_hover || '#05e';
-        module.transition = module.transition || screen.transition;
-        module.transition = screen.transition || 'slideInRight'
+        module.transition = module.transition || screen.transition || 'slideInRight';
 
         // Hide all previous elements
         this.hideAllContainer();

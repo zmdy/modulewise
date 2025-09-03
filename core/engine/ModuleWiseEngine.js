@@ -65,7 +65,7 @@ class ModuleWise_Engine {
             return moduleData.screens;
         } catch (error) {
             console.error("Erro ao carregar o módulo:", error);
-            return error;
+            return -1;
         }
     }
 
@@ -104,16 +104,25 @@ class ModuleWise_Engine {
     }
 
     // Update the screen indexes
-    setScreen(current) {
+    setScreen(index='current') {
+        var current = null;
+        
+        // Case next or previous
+        if(index == 'next')        current = this.screens.current + 1;
+        else if(index == 'previous')    current = this.screens.current - 1;
+        
+        // Case index is a number
+        else if(typeof index == 'number') current = index;
+
+        // Case (index=='current')
+        else current = this.screens.current;
+
+        console.log(index, current)
+        
+        // Set screen
         this.screens.current = (current) % (this.screens.screensData.length);
         this.screens.next = (current + 1) % (this.screens.screensData.length);
         this.screens.previous = (current - 1) % (this.screens.screensData.length);
-    }
-
-    // Update the screen indexes to the next ones
-    setNextScreen() {
-        let current = this.screens.current + 1;
-        this.setScreen(current)
     }
 
     // Get the necessary screen
