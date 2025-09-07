@@ -4,7 +4,7 @@ export default class ModuleWiseRender {
     constructor(engine) {
         this.engine = engine;
         this.moduleTransition = 'slide'; // Default transition
-        
+
         // Map of transitions using Animate.css
         this.transitions = {
             'slide': 'animate__fadeInRight',
@@ -15,15 +15,15 @@ export default class ModuleWiseRender {
     }
 
     // Renders the home
-    renderHome(title='ModuleWise'){
+    renderHome(title = 'ModuleWise') {
         // In case this container exists, just shows it again
-        if(document.querySelector('#ModuleWiseHomeWindow')){
+        if (document.querySelector('#ModuleWiseHomeWindow')) {
             this.hideAllContainer()
             document.querySelector('#ModuleWiseHomeWindow').classList.add('visible');
-            
+
             return;
         }
-            
+
         // Renders the home
         this.engine.log("Renderizando a home da aplicação...");
 
@@ -37,12 +37,12 @@ export default class ModuleWiseRender {
         </h1>`;
 
         // Shows every module
-        for(let m in this.engine.modules){
+        for (let m in this.engine.modules) {
             let module = this.engine.modules[m];
 
             // Validations
-            module.color       = module.color  || '#333';
-            module.text_color  = module.text_color || '#fff';
+            module.color = module.color || '#333';
+            module.text_color = module.text_color || '#fff';
             module.color_hover = module.color_hover || '#05e';
 
             // Creates the button
@@ -52,19 +52,19 @@ export default class ModuleWiseRender {
                 `bg-[${module.color}]`, `text-[${module.text_color}]`, `hover:bg-[${module.color_hover}]`,
                 'font-bold', 'p-1', 'm-1', 'rounded-md', 'cursor-pointer'
             );
-            
+
             // Event listener of the button
-            btn.addEventListener('click', ()=>{this.renderModule(module)});
+            btn.addEventListener('click', () => { this.renderModule(module) });
 
             container.appendChild(btn);
         }
 
-        this.engine.appContainer.appendChild( container );
+        this.engine.appContainer.appendChild(container);
         this.renderHomeButton();
     }
 
     // Renders the home button
-    renderHomeButton(){
+    renderHomeButton() {
         // Style of the button
         let homeButton = document.createElement('button');
         homeButton.id = 'ModuleWiseHomeButton';
@@ -76,15 +76,15 @@ export default class ModuleWiseRender {
         );
 
         // Defines the action of clicking the button
-        homeButton.addEventListener('click', ()=>{this.renderHome();} )
+        homeButton.addEventListener('click', () => { this.renderHome(); })
 
-        this.engine.appContainer.appendChild( homeButton );
+        this.engine.appContainer.appendChild(homeButton);
     }
 
     // Renders single module
-    async renderModule(module){
+    async renderModule(module) {
         // Renders the module
-        this.engine.log(`Renderizando o módulo ${ module.id}`);
+        this.engine.log(`Renderizando o módulo ${module.id}`);
 
         // Update the current module
         this.engine.setModule(module.id);
@@ -93,7 +93,7 @@ export default class ModuleWiseRender {
         // update the engine module screens
         this.engine.screens.screensData = await this.engine.loadModule(module);
 
-        if( this.engine.screens.screensData == -1){
+        if (this.engine.screens.screensData == -1) {
             console.error("Erro ao carregar o módulo: " + module.id);
             return -1;
         }
@@ -106,7 +106,7 @@ export default class ModuleWiseRender {
     }
 
     // Renders single screen
-    renderScreen(index='current'){
+    renderScreen(index = 'current') {
         // Sets the right screen
         this.engine.setScreen(index);
 
@@ -118,8 +118,8 @@ export default class ModuleWiseRender {
         this.engine.log(`Renderizando a screen ${index}`);
 
         // Colors and transitions
-        module.color       = module.color  || '#333';
-        module.text_color  = module.text_color || '#333';
+        module.color = module.color || '#333';
+        module.text_color = module.text_color || '#333';
         module.color_hover = module.color_hover || '#05e';
         module.transition = module.transition || screen.transition || 'slideInRight';
 
@@ -133,63 +133,99 @@ export default class ModuleWiseRender {
         var containerContent = [];
 
         // Title
-        if(screen.title){
+        if (screen.title) {
             let title = document.createElement('h1');
-            title.classList.add( `text-[${module.color}]`, 'text-lg', 'font-bold', 'mb-3', 'leading-none')
+            title.classList.add(`text-[${module.color}]`, 'text-lg', 'font-bold', 'mb-3', 'leading-none')
             title.innerHTML = screen.title;
 
             containerContent.push(title);
         }
 
         // Image
-        if(screen.image){
+        if (screen.image) {
             let image = document.createElement('img');
             image.src = screen.image.src;
-            image.classList.add( ...screen.image.class.split(' ').filter(c => c.length > 0) );
-            
+            image.classList.add(...screen.image.class.split(' ').filter(c => c.length > 0));
+
             // Adds the image to the array
-            if(screen.image.imageFirst){
+            if (screen.image.imageFirst) {
                 // Repeats the first element in the second position
-                containerContent.push( containerContent[0] );
+                containerContent.push(containerContent[0]);
 
                 // Replace the first element
                 containerContent[0] = image;
-            }else{ containerContent.push( image); }
+            } else { containerContent.push(image); }
         }
 
         // Text
-        if(screen.text){
+        if (screen.text) {
             let text = document.createElement('p');
-            text.innerHTML = screen.text;
+            text.innerHTML = screen.text || "";
 
             containerContent.push(text);
         }
 
         // Input
-        if(screen.input){
+        if (screen.input || screen.inputs) {
+            let inputs = screen.inputs || [screen.input];
+
+            // Locks the screen, so that the validations are mandatory
+            this.engine.screens.isLocked = true;
+
+            for (let i in inputs) {
+                // Creates the input
+                let input = document.createElement('input');
+                input.type = inputs[i].type;
+                input.classList.add(
+                    'text-center', 'p-1', 'm-1', 'rounded-md', 'cursor-pointer',
+                    'border', 'border-solid', `border-[${module.color}]`,
+                    `outline-[${module.color}]`, `text-[${module.color}]`,
+                    ...inputs[i].class.split(' ').filter(c => c.length > 0)
+                )
+
+                input.placeholder = inputs[i].placeholder;
+
+                // Handles the validation
+                input.addEventListener('input', (event) => {
+                    this.engine.actionsHandler.handleInputValidation(
+                        event,
+                        inputs[i],
+                        screen,
+                        module
+                    );
+                })
+
+                // Creates a span
+                let textInfo = document.createElement('p');
+                textInfo.classList.add('ModuleWiseTextInfo');
+
+                containerContent.push(input);
+                containerContent.push(textInfo);
+            }
 
         }
 
         // Buttons
-        if(screen.buttons || screen.button){
+        if (screen.buttons || screen.button) {
             let buttons = screen.buttons || [screen.button];
-            
+
             // Buttons container
             let buttonsContainer = document.createElement('div');
             buttonsContainer.classList.add('ModuleWiseButtonsContainer', 'flex', 'flex-row', 'mt');
 
-            for(let b in buttons){ 
+            for (let b in buttons) {
                 // Crete the button
                 let button = document.createElement('button');
                 button.classList.add(
                     `bg-[${module.color}]`, `hover:bg-[${module.color_hover}]`, 'text-white',
-                    'font-bold', 'p-1', 'm-1', 'rounded-md', 'cursor-pointer', 
+                    'font-bold', 'p-1', 'm-1', 'rounded-md', 'cursor-pointer',
                 );
 
                 button.innerHTML = buttons[b].text;
+                button.setAttribute('action', buttons[b].action);
 
                 // Handles the click
-                button.addEventListener('click', ()=>{
+                button.addEventListener('click', () => {
                     this.engine.actionsHandler.handleButtonAction(
                         buttons[b],
                         screen,
@@ -204,14 +240,37 @@ export default class ModuleWiseRender {
         }
 
         // For each content, appends in the container
-        for(let c in containerContent){ container.appendChild( containerContent[c] ); }
+        for (let c in containerContent) { container.appendChild(containerContent[c]); }
 
         // Appends the container in the view
-        this.engine.appContainer.appendChild( container );
+        this.engine.appContainer.appendChild(container);
+
+        this.lockButtons();
     }
 
     // Remove the 'visible' class of all containers
-    hideAllContainer(){
-        document.querySelectorAll('.container').forEach( (container)=>{container.classList.remove('visible')});
+    hideAllContainer() {
+        document.querySelectorAll('.container').forEach((container) => { container.classList.remove('visible') });
+    }
+
+    // Lock and unlock the buttons
+    lockButtons(state=true) {
+        let container=this.engine.getCurrentContainer();
+
+        let btn     = container.querySelectorAll('button');
+        let inputs  = container.querySelectorAll('input');
+        
+        // If there are inputs in the current visible screen, do not lock anything
+        if(inputs.length == 0 ) state = false;
+
+        this.engine.screens.isLocked = state;
+
+        for(let b in btn){
+            
+            if( typeof btn[b] == 'object' && btn[b].getAttribute('action')!='handlePrevious'){ 
+                btn[b].disabled = state;
+            }
+        }
+        
     }
 }

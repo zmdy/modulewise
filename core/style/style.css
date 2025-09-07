@@ -32,11 +32,15 @@ body{
     cursor: pointer;
 }
 
+button:disabled{
+    opacity: 0.5;
+}
+
 /* Regra para a cor do placeholder quando a classe de erro é adicionada */
-.container .input-error {
+input:invalid, .container .input-error {
     border-color: #f44336!important;
 }
 
-.input-error::placeholder {
+input:invalid,  .input-error::placeholder {
     color: #f44336!important;
 }

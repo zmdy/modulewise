@@ -28,14 +28,13 @@
                 "name": "cidade_inicial",
                 "class": "",
                 "placeholder": "Texto do placeholder",
-                "icon": "<i class=\"fa-solid fa-location-dot\"></i>"
+                "icon": "<i class=\"fa-solid fa-location-dot\"></i>",
+                "validationMessage": "Por favor, preencha o campo de cidade para continuar."
             },
             "buttons": [
                 {
                     "text": "Continuar",
-                    "action": "handleNext",
-                    "validation": "isNotEmpty",
-                    "validationMessage": "Por favor, preencha o campo de cidade para continuar."
+                    "action": "handleNext"
                 },
                 {
                     "text": "<i class=\"fa-solid fa-backward-step\"></i> Voltar",
@@ -52,20 +51,17 @@
                 "name": "cidade_destino",
                 "class": "",
                 "placeholder": "Texto do placeholder",
-                "icon": "<i class=\"fa-solid fa-suitcase\"></i>"
+                "icon": "<i class=\"fa-solid fa-suitcase\"></i>",
+                "validationMessage": "Por favor, preencha o campo de cidade para continuar."
             },
             "buttons": [
                 {
                     "text": "handleNext",
-                    "action": "handleNext",
-                    "validation": "isNotEmpty",
-                    "validationMessage": "Digite um destino para finalizar."
+                    "action": "handleNext"
                 },
                 {
                     "text": "+1 destino",
-                    "action": "handleAddDestination",
-                    "validation": "isNotEmpty",
-                    "validationMessage": "Digite um destino para adicionar."
+                    "action": "handleAddDestination"
                 }
             ]
         },
@@ -78,14 +74,13 @@
                 "name": "data_ida",
                 "class": "",
                 "placeholder": "Texto do placeholder",
-                "icon": "<i class=\"fa-solid fa-calendar-days\"></i>"
+                "icon": "<i class=\"fa-solid fa-calendar-days\"></i>",
+                "validationMessage": "Por favor, preencha o campo de cidade para continuar."
             },
             "buttons": [
                 {
                     "text": "Continuar",
-                    "action": "handleNext",
-                    "validation": "isNotEmpty",
-                    "validationMessage": "Digite um destino para finalizar."
+                    "action": "handleNext"
                 }
             ]
         },
@@ -98,14 +93,13 @@
                 "name": "data_volta",
                 "class": "",
                 "placeholder": "Texto do placeholder",
-                "icon": "<i class=\"fa-solid fa-calendar-day\"></i>"
+                "icon": "<i class=\"fa-solid fa-calendar-day\"></i>",
+                "validationMessage": "Digite um destino para finalizar."
             },
             "buttons": [
                 {
                     "text": "Continuar",
-                    "action": "handleReport",
-                    "validation": "isNotEmpty",
-                    "validationMessage": "Digite um destino para finalizar."
+                    "action": "handleReport"
                 }
             ]
         },

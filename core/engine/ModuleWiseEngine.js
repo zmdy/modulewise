@@ -14,7 +14,8 @@ class ModuleWise_Engine {
             screensData: [],
             current: null,
             previous: null,
-            next: null
+            next: null,
+            isLocked: false
         };
 
         this.init();
@@ -116,8 +117,6 @@ class ModuleWise_Engine {
 
         // Case (index=='current')
         else current = this.screens.current;
-
-        console.log(index, current)
         
         // Set screen
         this.screens.current = (current) % (this.screens.screensData.length);
@@ -135,6 +134,11 @@ class ModuleWise_Engine {
         return this.screens.screensData[index];
     }
 
+    // Get the screens property
+    getScreens(){
+        return this.screens;
+    }
+
     // Update the current module
     setModule(module) {
         this.screens.module = module;
@@ -143,6 +147,16 @@ class ModuleWise_Engine {
     // Get the current module
     getModule() {
         return this.modules[this.screens.module];
+    }
+
+    // Get the current container
+    getCurrentContainer(){
+        return document.querySelector('.container.visible');
+    }
+
+    // Get the current container
+    getCurrentTextInfo(){
+        return document.querySelector('.container.visible .ModuleWiseTextInfo');
     }
 
     // Log method
