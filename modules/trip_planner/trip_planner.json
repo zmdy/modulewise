@@ -29,6 +29,7 @@
                 "class": "",
                 "placeholder": "Texto do placeholder",
                 "icon": "<i class=\"fa-solid fa-location-dot\"></i>",
+                "validation": "myInputValidation",
                 "validationMessage": "Por favor, preencha o campo de cidade para continuar."
             },
             "buttons": [

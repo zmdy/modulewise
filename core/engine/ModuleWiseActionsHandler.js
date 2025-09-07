@@ -55,7 +55,7 @@ export default class ModuleWiseActions {
         let validation_check = null;
 
         // Validates if the validation function exists in the module
-        if(module.actions[validation])              validation_check = module.actions[action](inputActionParams);
+        if(module.actions[validation])              validation_check = module.actions[validation](inputActionParams);
 
         // Validates if the validation function exists in defaultValidations
         else if(this.defaultActions[validation])    validation_check = this.defaultValidations[validation](inputActionParams);

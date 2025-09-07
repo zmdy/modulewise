@@ -7,4 +7,9 @@ export class trip_planner_actions{
     handleNext(buttonActionParams){
         buttonActionParams.engine.renderer.renderScreen('next');
     }
+
+    // Teste te função interna para validação
+    myInputValidation(input){
+        return input.value.trim().length > 0;
+    }
 }
