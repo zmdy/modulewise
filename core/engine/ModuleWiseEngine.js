@@ -18,6 +18,8 @@ class ModuleWise_Engine {
             isLocked: false
         };
 
+        this.formData = {};
+
         this.init();
         this.log('Starting application', 'info');
     }
@@ -59,7 +61,7 @@ class ModuleWise_Engine {
         try {
             const response = await fetch(`./modules/${moduleId}/${file}`);
             let moduleData = await response.json();
-            
+
             // Loads the action file and adds its content to the modules
             await this.loadModuleActionFile(module)
 
@@ -105,19 +107,19 @@ class ModuleWise_Engine {
     }
 
     // Update the screen indexes
-    setScreen(index='current') {
+    setScreen(index = 'current') {
         var current = null;
-        
+
         // Case next or previous
-        if(index == 'next')        current = this.screens.current + 1;
-        else if(index == 'previous')    current = this.screens.current - 1;
-        
+        if (index == 'next') current = this.screens.current + 1;
+        else if (index == 'previous') current = this.screens.current - 1;
+
         // Case index is a number
-        else if(typeof index == 'number') current = index;
+        else if (typeof index == 'number') current = index;
 
         // Case (index=='current')
         else current = this.screens.current;
-        
+
         // Set screen
         this.screens.current = (current) % (this.screens.screensData.length);
         this.screens.next = (current + 1) % (this.screens.screensData.length);
@@ -135,7 +137,7 @@ class ModuleWise_Engine {
     }
 
     // Get the screens property
-    getScreens(){
+    getScreens() {
         return this.screens;
     }
 
@@ -150,13 +152,45 @@ class ModuleWise_Engine {
     }
 
     // Get the current container
-    getCurrentContainer(){
+    getCurrentContainer() {
         return document.querySelector('.container.visible');
     }
 
+    // Get all containers of the current module
+    getCurrentModuleContainers() {
+        return document.querySelectorAll(`.module_${this.getModule().id}`)
+    }
+
     // Get the current container
-    getCurrentTextInfo(){
+    getCurrentTextInfo() {
         return document.querySelector('.container.visible .ModuleWiseTextInfo');
+    }
+
+    // Set/update the formData
+    setFormData = function (data = null) {
+        let containers = this.getCurrentModuleContainers();
+
+        for (let c in containers) {
+            if (typeof containers[c] == 'object') {
+                // Get the inputs
+                let inputs = containers[c].querySelectorAll('input') || [];
+            
+                // For each input
+                for (let i in inputs) {
+                    if (typeof inputs[i] == 'object')
+                        this.formData[ inputs[i].name + '_' + new Date().toISOString() ] = {
+                            name: inputs[i].name,
+                            value: inputs[i].value,
+                            icon: inputs[i].getAttribute('icon')
+                        }
+                }
+            }
+        }
+    }
+
+    // Get formData
+    getFormData = function(){
+        return this.formData;
     }
 
     // Log method

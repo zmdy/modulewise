@@ -27,6 +27,9 @@ export default class ModuleWiseRender {
         // Renders the home
         this.engine.log("Renderizando a home da aplicação...");
 
+        // Clean formData
+        this.engine.formData = {};
+
         let container = document.createElement('div');
         container.id = 'ModuleWiseHomeWindow'
         container.classList.add('container', 'visible', 'flex-col', 'p-4', 'animate__animated', 'animate__zoomIn');
@@ -106,7 +109,7 @@ export default class ModuleWiseRender {
     }
 
     // Renders single screen
-    renderScreen(index = 'current') {
+    renderScreen(index = 'current', textContent='') {
         // Sets the right screen
         this.engine.setScreen(index);
 
@@ -128,7 +131,7 @@ export default class ModuleWiseRender {
 
         // Render only the current screen
         var container = document.createElement('div');
-        container.classList.add('container', 'visible', 'flex-col', 'p-4', 'animate__animated', `animate__${module.transition}`);
+        container.classList.add('container', `module_${module.id}`, 'visible', 'flex-col', 'p-4', 'animate__animated', `animate__${module.transition}`);
 
         var containerContent = [];
 
@@ -158,9 +161,10 @@ export default class ModuleWiseRender {
         }
 
         // Text
+        screen.text = screen.text == ' ' ? textContent : screen.text + textContent;
         if (screen.text) {
             let text = document.createElement('p');
-            text.innerHTML = screen.text || "";
+            text.innerHTML = screen.text;
 
             containerContent.push(text);
         }
@@ -182,8 +186,10 @@ export default class ModuleWiseRender {
                     `outline-[${module.color}]`, `text-[${module.color}]`,
                     ...inputs[i].class.split(' ').filter(c => c.length > 0)
                 )
-
+                
+                input.name = inputs[i].name;
                 input.placeholder = inputs[i].placeholder;
+                input.setAttribute('icon', inputs[i].icon || '');
 
                 // Handles the validation
                 input.addEventListener('input', (event) => {

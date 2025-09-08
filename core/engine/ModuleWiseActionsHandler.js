@@ -8,7 +8,14 @@ export default class ModuleWiseActions {
         // Defines the default actions of the buttons
         this.defaultActions = {
             handleNext:     function(buttonActionParams){ buttonActionParams.engine.renderer.renderScreen('next');     },
-            handlePrevious: function(buttonActionParams){ buttonActionParams.engine.renderer.renderScreen('previous'); }
+            handlePrevious: function(buttonActionParams){ buttonActionParams.engine.renderer.renderScreen('previous'); },
+            handleReport: function(buttonActionParams){
+                // Update the form data
+                this.engine.setFormData();
+                
+                console.log(buttonActionParams.engine.getFormData());
+                buttonActionParams.engine.renderer.renderScreen('next', 'Viagem aqui teste');
+            }
         };
 
         // Defines the default validations
@@ -46,7 +53,7 @@ export default class ModuleWiseActions {
         // Defines the validation function used
         let validation = input.validation;
         let pattern = input.pattern || '';
-        this.engine.log(`Analisando validation ${validation} do módulo ${module.id} com valor ${event.srcElement.value}`);
+        //this.engine.log(`Analisando validation ${validation} do módulo ${module.id} com valor ${event.srcElement.value}`);
 
         // Calls the validation function
         let inputActionParams = {event: event, input: event.srcElement, validation: validation, pattern: pattern, value: event.srcElement.value};
@@ -62,7 +69,7 @@ export default class ModuleWiseActions {
 
         // Otherwise
         else                                    validation_check = this.defaultValidations.validateInput(inputActionParams);
-        
+
         // Changes the state of the buttons
         this.engine.renderer.lockButtons( !validation_check );
     }
