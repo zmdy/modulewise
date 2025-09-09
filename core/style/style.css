@@ -20,6 +20,11 @@ body{
     min-height: 20em;
 }
 
+.ModuleWiseTextInfo{
+    font-size: 0.75em;
+    transition: opacity 0.5s ease-out;
+}
+
 #ModuleWiseHomeButton{
     background: #05e;
 }
@@ -39,6 +44,8 @@ button:disabled{
 /* Regra para a cor do placeholder quando a classe de erro é adicionada */
 input:invalid, .container .input-error {
     border-color: #f44336!important;
+    color: #f44336;
+    outline-color: #f44336;
 }
 
 input:invalid,  .input-error::placeholder {

@@ -161,6 +161,34 @@ class ModuleWise_Engine {
         return document.querySelectorAll(`.module_${this.getModule().id}`)
     }
 
+    // Get all inputs of the current module
+    getAllInputs() {
+        let inputs = document.querySelectorAll(`.module_${this.getModule().id} input`);
+
+        let rtr = {};
+
+        // For each input
+        for (let i in inputs) {
+            if (typeof inputs[i] == 'object')
+                rtr[inputs[i].name + '_' + new Date().toISOString()] = {
+                    name: inputs[i].name,
+                    value: inputs[i].value,
+                    icon: inputs[i].getAttribute('icon')
+                }
+        }
+
+        return rtr;
+    }
+
+    // Get specific input by name
+    getInputByName(name){
+        let inputs = this.getAllInputs();
+
+        for(let i in inputs) if(inputs[i].name == name) return inputs[i];
+
+        return null;
+    }
+
     // Get the current container
     getCurrentTextInfo() {
         return document.querySelector('.container.visible .ModuleWiseTextInfo');
@@ -168,28 +196,11 @@ class ModuleWise_Engine {
 
     // Set/update the formData
     setFormData = function (data = null) {
-        let containers = this.getCurrentModuleContainers();
-
-        for (let c in containers) {
-            if (typeof containers[c] == 'object') {
-                // Get the inputs
-                let inputs = containers[c].querySelectorAll('input') || [];
-            
-                // For each input
-                for (let i in inputs) {
-                    if (typeof inputs[i] == 'object')
-                        this.formData[ inputs[i].name + '_' + new Date().toISOString() ] = {
-                            name: inputs[i].name,
-                            value: inputs[i].value,
-                            icon: inputs[i].getAttribute('icon')
-                        }
-                }
-            }
-        }
+        this.formData = this.getAllInputs();
     }
 
     // Get formData
-    getFormData = function(){
+    getFormData = function () {
         return this.formData;
     }
 

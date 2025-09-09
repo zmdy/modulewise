@@ -76,7 +76,8 @@
                 "class": "",
                 "placeholder": "Texto do placeholder",
                 "icon": "<i class=\"fa-solid fa-calendar-days\"></i>",
-                "validationMessage": "Por favor, preencha o campo de cidade para continuar."
+                "validationMessage": "Por favor, preencha a data de início da viagem.",
+                "pattern": ">${TODAY}"
             },
             "buttons": [
                 {
@@ -95,7 +96,8 @@
                 "class": "",
                 "placeholder": "Texto do placeholder",
                 "icon": "<i class=\"fa-solid fa-calendar-day\"></i>",
-                "validationMessage": "Digite um destino para finalizar."
+                "validationMessage": "A data de retorno dever ser maior que a data de ida ${data_ida}.",
+                "pattern": ">${data_ida}"
             },
             "buttons": [
                 {

@@ -203,6 +203,7 @@ export default class ModuleWiseRender {
 
                 // Creates a span
                 let textInfo = document.createElement('p');
+                textInfo.innerHTML = " <br/> ";
                 textInfo.classList.add('ModuleWiseTextInfo');
 
                 containerContent.push(input);
