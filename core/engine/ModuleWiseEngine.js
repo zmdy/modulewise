@@ -165,27 +165,37 @@ class ModuleWise_Engine {
     getAllInputs() {
         let inputs = document.querySelectorAll(`.module_${this.getModule().id} input`);
 
-        let rtr = {};
+        let rtr = [];
 
         // For each input
         for (let i in inputs) {
-            if (typeof inputs[i] == 'object')
-                rtr[ i ] = {
+            if (typeof inputs[i] == 'object') {
+                // Add to the rtr array
+                rtr.push({
                     name: inputs[i].name,
                     value: inputs[i].value,
+                    checked: inputs[i].checked,
                     icon: inputs[i].getAttribute('icon'),
                     date: new Date().toISOString()
-                }
+                });
+
+                // Case the object type is radio/checkbox and not checked
+                if (
+                    (inputs[i].type == 'radio' || inputs[i].type == 'checkbox') &
+                    (!inputs[i].checked)
+                ){  rtr.pop(); }
+
+            }
         }
 
         return rtr;
     }
 
     // Get specific input by name
-    getInputByName(name){
+    getInputByName(name) {
         let inputs = this.getAllInputs();
 
-        for(let i in inputs) if(inputs[i].name == name) return inputs[i];
+        for (let i in inputs) if (inputs[i].name == name) return inputs[i];
 
         return null;
     }

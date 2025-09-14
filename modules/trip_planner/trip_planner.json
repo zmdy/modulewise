@@ -68,6 +68,53 @@
         },
         {
             "title": "Próximo passo!",
+            "text": "Qual o meio de transporte?",
+            "inputs":[
+                {
+                    "type": "radio",
+                    "name": "transporte_viagem",
+                    "class": "",
+                    "value": "Avião",
+                    "icon": "<i class=\"fa-solid fa-plane\"></i>"
+                },
+                {
+                    "type": "radio",
+                    "name": "transporte_viagem",
+                    "class": "",
+                    "value": "Ônibus",
+                    "icon": "<i class=\"fa-solid fa-van-shuttle\"></i>"
+                },
+                {
+                    "type": "radio",
+                    "name": "transporte_viagem",
+                    "class": "",
+                    "value": "Carro",
+                    "icon": "<i class=\"fa-solid fa-car-side\"></i>"
+                },
+                {
+                    "type": "radio",
+                    "name": "transporte_viagem",
+                    "class": "",
+                    "value": "Trem",
+                    "icon": "<i class=\"fa-solid fa-train-subway\"></i>"
+                },
+                {
+                    "type": "radio",
+                    "name": "transporte_viagem",
+                    "class": "",
+                    "value": "Navio",
+                    "icon": "<i class=\"fa-solid fa-sailboat\"></i>"
+                }
+            ],
+            "buttons": [
+                {
+                    "text": "Continuar",
+                    "action": "handleNext"
+                }
+            ]
+        },
+        {
+            "title": "Próximo passo!",
             "text": "Qual dia você vai iniciar a viagem?",
             "class": "container",
             "input": {

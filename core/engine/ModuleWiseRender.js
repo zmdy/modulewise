@@ -109,7 +109,7 @@ export default class ModuleWiseRender {
     }
 
     // Renders single screen
-    renderScreen(index = 'current', textContent='') {
+    renderScreen(index = 'current', textContent = '') {
         // Sets the right screen
         this.engine.setScreen(index);
 
@@ -186,10 +186,13 @@ export default class ModuleWiseRender {
                     `outline-[${module.color}]`, `text-[${module.color}]`,
                     ...inputs[i].class.split(' ').filter(c => c.length > 0)
                 )
-                
+
                 input.name = inputs[i].name;
                 input.placeholder = inputs[i].placeholder;
                 input.setAttribute('icon', inputs[i].icon || '');
+
+                input.value = inputs[i].value || '';
+                input.id = inputs[i].value || '';
 
                 // Handles the validation
                 input.addEventListener('input', (event) => {
@@ -199,16 +202,35 @@ export default class ModuleWiseRender {
                         screen,
                         module
                     );
-                })
+                });
 
-                // Creates a span
-                let textInfo = document.createElement('p');
-                textInfo.innerHTML = " <br/> ";
-                textInfo.classList.add('ModuleWiseTextInfo');
+                // Handles the label for radio and checkbox
+                if (input.type == 'radio' || input.type == 'checkbox') {
+                    let label = document.createElement('label');
+                    label.innerHTML = input.getAttribute('icon') + ' ' + inputs[i].value || '';
+                    label.htmlFor = input.value;
 
-                containerContent.push(input);
-                containerContent.push(textInfo);
+                    label.classList.add(
+                        'text-center', 'p-1', 'm-1', 'rounded-md', 'cursor-pointer',
+                        `text-[${module.color}]`,
+                        ...inputs[i].class.split(' ').filter(c => c.length > 0)
+                    );
+
+                    // Creates a paragraph
+                    let p = document.createElement('p');
+                    p.appendChild(input);
+                    p.appendChild(label);
+                    containerContent.push(p);
+                } else {
+                    containerContent.push(input);
+                }
             }
+
+            // Creates a span
+            let textInfo = document.createElement('p');
+            textInfo.innerHTML = " <br/> ";
+            textInfo.classList.add('ModuleWiseTextInfo');
+            containerContent.push(textInfo);
 
         }
 
@@ -256,12 +278,12 @@ export default class ModuleWiseRender {
     }
 
     // Renders report
-    renderReport(report, module){
+    renderReport(report, module) {
         let divReport = document.createElement('div');
 
-        for(let f in report){
+        for (let f in report) {
             let field = document.createElement('p');
-            
+
             field.innerHTML = `<span style='color: ${module.color || '#111'};'>${report[f].icon} <strong>${report[f].name}:</strong></span> ${report[f].value}`
             divReport.appendChild(field);
         }
@@ -275,23 +297,23 @@ export default class ModuleWiseRender {
     }
 
     // Lock and unlock the buttons
-    lockButtons(state=true) {
-        let container=this.engine.getCurrentContainer();
+    lockButtons(state = true) {
+        let container = this.engine.getCurrentContainer();
 
-        let btn     = container.querySelectorAll('button');
-        let inputs  = container.querySelectorAll('input');
-        
+        let btn = container.querySelectorAll('button');
+        let inputs = container.querySelectorAll('input');
+
         // If there are inputs in the current visible screen, do not lock anything
-        if(inputs.length == 0 ) state = false;
+        if (inputs.length == 0) state = false;
 
         this.engine.screens.isLocked = state;
 
-        for(let b in btn){
-            
-            if( typeof btn[b] == 'object' && btn[b].getAttribute('action')!='handlePrevious'){ 
+        for (let b in btn) {
+
+            if (typeof btn[b] == 'object' && btn[b].getAttribute('action') != 'handlePrevious') {
                 btn[b].disabled = state;
             }
         }
-        
+
     }
 }
