@@ -170,10 +170,11 @@ class ModuleWise_Engine {
         // For each input
         for (let i in inputs) {
             if (typeof inputs[i] == 'object')
-                rtr[inputs[i].name + '_' + new Date().toISOString()] = {
+                rtr[ i ] = {
                     name: inputs[i].name,
                     value: inputs[i].value,
-                    icon: inputs[i].getAttribute('icon')
+                    icon: inputs[i].getAttribute('icon'),
+                    date: new Date().toISOString()
                 }
         }
 

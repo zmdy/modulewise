@@ -10,11 +10,13 @@ export default class ModuleWiseActions {
             handleNext: function (buttonActionParams) { buttonActionParams.engine.renderer.renderScreen('next'); },
             handlePrevious: function (buttonActionParams) { buttonActionParams.engine.renderer.renderScreen('previous'); },
             handleReport: function (buttonActionParams) {
-                // Update the form data
-                buttonActionParams.engine.setFormData();
+                // Renders the report...
+                let report = buttonActionParams.engine.renderer.renderReport(
+                    buttonActionParams.form,
+                    buttonActionParams.module
+                );
 
-                console.log(buttonActionParams.engine.getFormData());
-                buttonActionParams.engine.renderer.renderScreen('next', 'Viagem aqui teste');
+                buttonActionParams.engine.renderer.renderScreen('next', report.outerHTML);
             }
         };
 
@@ -77,8 +79,11 @@ export default class ModuleWiseActions {
 
     // Handle buttons click
     handleButtonAction(button, screen, module) {
+        // Update the form data
+        this.engine.setFormData();
+
         let action = button.action;
-        let buttonActionParams = { engine: this.engine, button: button, screen: screen, module: module };
+        let buttonActionParams = { engine: this.engine, button: button, screen: screen, module: module, form: this.engine.getFormData() };
 
         this.engine.log(`Analisando action ${action} do módulo ${module.id}`);
 

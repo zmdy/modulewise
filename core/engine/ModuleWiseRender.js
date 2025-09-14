@@ -255,6 +255,20 @@ export default class ModuleWiseRender {
         this.lockButtons();
     }
 
+    // Renders report
+    renderReport(report, module){
+        let divReport = document.createElement('div');
+
+        for(let f in report){
+            let field = document.createElement('p');
+            
+            field.innerHTML = `<span style='color: ${module.color || '#111'};'>${report[f].icon} <strong>${report[f].name}:</strong></span> ${report[f].value}`
+            divReport.appendChild(field);
+        }
+
+        return divReport;
+    }
+
     // Remove the 'visible' class of all containers
     hideAllContainer() {
         document.querySelectorAll('.container').forEach((container) => { container.classList.remove('visible') });
