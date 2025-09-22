@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação ModuleWise - Para Desenvolvedores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qS4V6J8x0iY6W4z3v/S3E3P3t4F4z7b2o+d53sT1t5x3s9x1k5z9q8/p9q9z8+Q=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        pre {
+            background-color: #2d2d2d;
+            color: #ccc;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: monospace;
+            background-color: #e2e8f0;
+            padding: 0.2em 0.4em;
+            border-radius: 0.25rem;
+        }
+
+        h2,
+        h3 {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        a {
+            color: #3182ce;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-900">Documentação ModuleWise</h1>
+            <p class="text-xl text-gray-600 mt-2">Guia para Desenvolvedores</p>
+        </header>
+
+        <hr class="my-8">
+
+        <section id="visao-geral" class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Visão Geral</h2>
+            <p class="mb-4">
+                O **ModuleWise** é uma extensão de navegador com uma arquitetura modular, permitindo a criação de "mini-aplicativos" independentes chamados **Módulos**. A filosofia do projeto é ter um núcleo (core) robusto e flexível que gerencia a interface e o estado, enquanto a lógica e o conteúdo de cada mini-aplicativo são definidos em arquivos externos.
+            </p>
+            <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">1.1. Arquitetura</h3>
+            <p>O projeto é dividido em duas partes principais:</p>
+            <ul class="list-disc list-inside ml-4 mt-2">
+                <li>
+                    **Core (`/core/engine`)**: O motor da extensão. Ele é responsável por carregar os módulos, gerenciar o estado da aplicação, renderizar a interface e lidar com as ações e validações padrão. Você só precisa modificar o core se for adicionar novas funcionalidades globais.
+                </li>
+                <li>
+                    **Módulos (`/modules`)**: Os mini-aplicativos propriamente ditos. Cada módulo é uma pasta que contém um arquivo `.json` para definir as telas e um arquivo `.js` opcional para a lógica personalizada.
+                </li>
+            </ul>
+        </section>
+
+        <hr class="my-8">
+
+        <section id="o-core" class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4">2. O Core da Extensão</h2>
+            <p class="mb-4">
+                O núcleo é o cérebro do projeto. As classes a seguir são as principais e trabalham juntas para criar a experiência do usuário.
+            </p>
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-xl font-semibold mb-2"><code>ModuleWiseEngine.js</code></h3>
+                <p>O orquestrador. Ele gerencia o estado da aplicação (`this.modules`, `this.screens`, `this.formData`), carrega os módulos dinamicamente e instancia as outras classes do core. As outras classes se referem a ele como `this.engine`.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-xl font-semibold mb-2"><code>ModuleWiseRender.js</code></h3>
+                <p>A camada de visualização. Responsável por construir o HTML e exibir as telas (`renderScreen`) com base nas definições dos arquivos `.json` dos módulos. Também gerencia a transição e a visibilidade das telas.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-xl font-semibold mb-2"><code>ModuleWiseActionsHandler.js</code></h3>
+                <p>O controlador de ações. Ele intercepta os eventos de clique em botões e digitação em inputs para executar a lógica correspondente. Contém ações e validações padrão (`handleNext`, `handleReport`, `validateInput`) que podem ser sobrescritas pelos módulos.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-2"><code>ModuleWiseStorage.js</code></h3>
+                <p>Gerencia a persistência de dados. Utiliza a API `chrome.storage.sync` para salvar, recuperar e limpar dados de forma assíncrona, mantendo as informações mesmo após o pop-up ser fechado.</p>
+            </div>
+        </section>
+
+        <hr class="my-8">
+
+        <section id="desenvolvendo-modulos" class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4">3. Desenvolvendo Módulos</h2>
+            <p class="mb-4">
+                A criação de um novo módulo é simples e não exige modificações no core da extensão.
+            </p>
+            <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">3.1. O Manifesto do Módulo (<code>_modules.json</code>)</h3>
+            <p class="mb-2">Este arquivo na pasta <code>/modules</code> é o índice de todos os mini-aplicativos. Adicione um novo objeto ao array para registrar seu módulo.</p>
+            <pre><code class="language-json">[
+    {
+        "id": "trip_planner",
+        "name": "Planejar Viagem",
+        "color": "#0086bc",
+        "color_hover": "#002956",
+        "icon": "fa-map-location-dot",
+        "file": "trip_planner.json",
+        "action_file": "trip_planner_actions.js"
+    },
+    {
+        "id": "novo_modulo",
+        "name": "Meu Novo Módulo",
+        "color": "#ff6347",
+        "color_hover": "#cc4c36",
+        "icon": "fa-star",
+        "file": "novo_modulo.json"
+    }
+]</code></pre>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">3.2. A Estrutura do Módulo (<code>.json</code>)</h3>
+            <p class="mb-2">
+                Crie um arquivo `.json` dentro da pasta do seu módulo (`/modules/novo_modulo/`) para definir as telas e seus componentes.
+            </p>
+            <pre><code class="language-json">{
+    "screens": [
+        {
+            "title": "Minha Primeira Tela",
+            "text": "Digite seu nome:",
+            "input": {
+                "type": "text",
+                "name": "user_name",
+                "validationMessage": "O nome não pode ser vazio."
+            },
+            "buttons": [
+                {
+                    "text": "Próximo",
+                    "action": "handleNext"
+                }
+            ]
+        }
+    ]
+}</code></pre>
+            <p class="mt-4">
+                O core usa os campos `title`, `text`, `image`, `input` e `buttons` para renderizar a interface.
+                Note a propriedade `pattern` no exemplo do `trip_planner.json`, que permite validações avançadas como `">${data_ida}"`.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">3.3. A Lógica do Módulo (<code>_actions.js</code>)</h3>
+            <p class="mb-2">
+                Este arquivo é opcional, mas essencial para funcionalidades personalizadas. Crie-o na pasta do seu módulo e exporte a classe com o nome `id_actions` (ex: `trip_planner_actions`).
+            </p>
+            <pre><code class="language-javascript">export class trip_planner_actions {
+    // Sobrescreve a ação padrão para criar um relatório customizado
+    handleReport(buttonActionParams) {
+        let form = buttonActionParams.form;
+        let module = buttonActionParams.module;
+        let report = document.createElement('div');
+
+        report.innerHTML += `
+            &lt;p style='color: ${module.color}'&gt;
+                Viagem de ${form[2].icon} ${form[2].value}
+            &lt;/p&gt;
+            &lt;p style='color: ${module.color}'&gt;
+                ${form[0].icon} ${form[0].value} &lt;i class="fa-solid fa-arrow-right"&gt;&lt;/i&gt; ${form[1].icon} ${form[1].value}
+            &lt;/p&gt;
+        `;
+        
+        buttonActionParams.engine.renderer.renderScreen('next', report.outerHTML);
+    }
+}</code></pre>
+            <p class="mt-4">
+                As funções de um módulo recebem um objeto `buttonActionParams` ou `inputActionParams` com acesso direto ao `engine` e aos dados do formulário (`form`).
+            </p>
+
+        </section>
+
+        <hr class="my-8">
+
+        <section id="apis" class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4">4. APIs e Utilitários</h2>
+            <p class="mb-4">
+                O `engine` oferece acesso a diversas APIs e utilitários úteis para o desenvolvimento.
+            </p>
+            <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">4.1. Funções do <code>engine</code></h3>
+            <ul class="list-disc list-inside ml-4 mt-2 mb-4">
+                <li>`engine.setFormData()`: Atualiza a propriedade `formData` com os dados atuais dos inputs.</li>
+                <li>`engine.getFormData()`: Retorna os dados do formulário.</li>
+                <li>`engine.renderer.renderScreen('next')`: Renderiza a próxima tela.</li>
+                <li>`engine.storage.setModuleData(data)`: Salva dados no `chrome.storage`.</li>
+                <li>`engine.storage.getModuleData()`: Recupera dados do `chrome.storage`.</li>
+            </ul>
+            <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">4.2. Ações e Variáveis Padrão</h3>
+            <p class="mb-2">As seguintes ações e variáveis estão disponíveis por padrão no core e podem ser usadas em seus arquivos `.json` e `.js`:</p>
+            <ul class="list-disc list-inside ml-4 mt-2">
+                <li>**Ações**: `handleNext`, `handlePrevious`, `handleReport`, `handleSaveFormReport`, `handleViewHistory`, `handleDeleteFormReport`.</li>
+                <li>**Variáveis**: `${TODAY}` (retorna a data atual).</li>
+            </ul>
+        </section>
+
+        <hr class="my-8">
+
+        <section id="contribuicao" class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4">5. Instruções de Instalação e Contribuição</h2>
+            <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">5.1. Como Instalar a Extensão</h3>
+            <ol class="list-decimal list-inside ml-4 mt-2">
+                <li>Abra o Google Chrome e vá em `chrome://extensions`.</li>
+                <li>Ative o "Modo do desenvolvedor" (Developer mode).</li>
+                <li>Clique em "Carregar sem compactação" (Load unpacked).</li>
+                <li>Selecione a pasta raiz do seu projeto `ModuleWise`.</li>
+            </ol>
+            <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">5.2. Criando um Novo Módulo</h3>
+            <ol class="list-decimal list-inside ml-4 mt-2">
+                <li>Crie uma nova pasta em `/modules` com o ID do seu módulo (ex: `meu_modulo`).</li>
+                <li>Dentro dela, crie um arquivo `.json` com a estrutura das suas telas (ex: `meu_modulo.json`).</li>
+                <li>(Opcional) Crie um arquivo `.js` para a lógica customizada (ex: `meu_modulo_actions.js`).</li>
+                <li>Adicione seu módulo ao array no arquivo `_modules.json`.</li>
+            </ol>
+        </section>
+
+        <footer class="text-center text-gray-500 text-sm mt-10">
+            Documentação gerada automaticamente para o projeto ModuleWise.
+        </footer>
+    </div>
+
+</body>
+
+</html>
