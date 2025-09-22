@@ -282,6 +282,35 @@ export default class ModuleWiseRender {
         return divReport;
     }
 
+    // Renders data saved in storage
+    renderStorageData(history){
+        let module = this.engine.getModule();
+        let rtr = document.createElement('section');
+
+        for (let r in history.records){
+            let records = history.records[r];
+            let recordDiv = document.createElement('div');
+            recordDiv.classList.add('p-3', 'my-1', 'rounded-md', 'border', 'border-solid', `border-[${module.color}]`)
+
+            console.log(records)
+
+            for(let d in records){
+                let data = records[d];
+
+                recordDiv.innerHTML += `<p class="text-[${module.color}]">
+                    ${data.icon} ${data.name} <i class="fa-solid fa-arrow-right"></i> ${data.value}
+                    <br/><strong><i class="fa-solid fa-square-check"></i></strong> ${data.checked}
+                    <br/><strong><i class="fa-solid fa-calendar-days"></i></strong>  ${data.date} <br/>
+                    <p class="py-2 text-[${module.color}]">------------ <i class="fa-solid fa-star"></i> ------------</p>
+                </p>`
+            }
+
+            rtr.appendChild( recordDiv );
+        }
+
+        return rtr;
+    }
+
     // Remove the 'visible' class of all containers
     hideAllContainer() {
         document.querySelectorAll('.container').forEach((container) => { container.classList.remove('visible') });

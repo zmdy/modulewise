@@ -18,13 +18,28 @@ export default class ModuleWiseActions {
 
                 buttonActionParams.engine.renderer.renderScreen('next', report.outerHTML);
             },
-            handleSaveFormReport: function(buttonActionParams){
+            handleSaveFormReport: async function(buttonActionParams){
                 let formToSave = {};
                 formToSave[ new Date().toLocaleString() ] = buttonActionParams.form;
 
                 buttonActionParams.engine.storage.setModuleData(
                     formToSave
                 );
+
+                buttonActionParams.engine.renderer.renderScreen('next');
+            },
+            handleViewHistory: async function(buttonActionParams){
+                let formHistory = await buttonActionParams.engine.storage.getModuleData();
+
+                // Renders the history...
+                let report = buttonActionParams.engine.renderer.renderStorageData(
+                    formHistory
+                );
+
+                buttonActionParams.engine.renderer.renderScreen('current', report.outerHTML);
+            },
+            handleDeleteFormReport: function(buttonActionParams){
+                buttonActionParams.engine.storage.clearModuleData();
             }
         };
 
