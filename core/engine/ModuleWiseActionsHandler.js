@@ -17,6 +17,14 @@ export default class ModuleWiseActions {
                 );
 
                 buttonActionParams.engine.renderer.renderScreen('next', report.outerHTML);
+            },
+            handleSaveFormReport: function(buttonActionParams){
+                let formToSave = {};
+                formToSave[ new Date().toLocaleString() ] = buttonActionParams.form;
+
+                buttonActionParams.engine.storage.setModuleData(
+                    formToSave
+                );
             }
         };
 

@@ -3,15 +3,6 @@
 export default class ModuleWiseRender {
     constructor(engine) {
         this.engine = engine;
-        this.moduleTransition = 'slide'; // Default transition
-
-        // Map of transitions using Animate.css
-        this.transitions = {
-            'slide': 'animate__fadeInRight',
-            'fade': 'animate__fadeIn',
-            'bounce': 'animate__bounceIn',
-            'zoom': 'animate__zoomIn',
-        };
     }
 
     // Renders the home
@@ -315,5 +306,5 @@ export default class ModuleWiseRender {
             }
         }
 
-    }
+    } 
 }

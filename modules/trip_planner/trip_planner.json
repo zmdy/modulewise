@@ -62,7 +62,7 @@
                 },
                 {
                     "text": "+1 destino",
-                    "action": "handleAddDestination"
+                    "action": "handleSaveFormReport"
                 }
             ]
         },

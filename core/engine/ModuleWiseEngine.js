@@ -3,6 +3,8 @@
 // Import the render, actions and background modules
 import ModuleWiseActions from './ModuleWiseActionsHandler.js';
 import ModuleWiseRender from './ModuleWiseRender.js';
+import ModuleWiseStorage from './ModuleWiseStorage.js';
+import modudleWiseStorage from './ModuleWiseStorage.js';
 
 class ModuleWise_Engine {
     // Defines the constructor
@@ -33,6 +35,9 @@ class ModuleWise_Engine {
 
         // Initializes the Action Handler
         this.actionsHandler = new ModuleWiseActions(this);
+
+        // Initializes the Storage
+        this.storage = new ModuleWiseStorage(this);
 
         // Renders the home
         this.renderer.renderHome();
